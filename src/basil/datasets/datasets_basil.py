@@ -16,7 +16,7 @@
 
 from gammapy.datasets import SpectrumDatasetOnOff
 from gammapy.utils.scripts import make_name
-from .utils import basil_posterior
+from basil.utils import basil_posterior
 import numpy as np
 
 

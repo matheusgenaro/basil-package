@@ -1,4 +1,4 @@
-# basil_for_gammapy
+# basil_package
 
 This is an extension package for Gammapy that implements
 the Bayesian Analysis including Single-event Likelihoods (BASiL) --
@@ -21,7 +21,8 @@ and statistical constraints for source modeling.
 
 The package creates new dataset classes that inherit from
 Gammapy classes and change the statistics computation associated
-with them (`stat_array()` and `stat_sum()` methods). It can be used
+with them (`stat_array()` and `stat_sum()` methods in Gammapy <=1.3,
+or associated FitStatistic class in Gammapy >=2.0). It can be used
 for 1D and 3D analyses.
 
 The user must provide the lower level information, such as producing
@@ -43,21 +44,19 @@ real analysis. Likelihood values for the events also accompany the data.
 
 ## Installation
 
-First, install Gammapy: reference
-
+First, install Gammapy: https://docs.gammapy.org/
 
 Then install this package:
 
-git clone https://github.com/username/repository.git
-cd repository
+git clone https://github.com/matheusgenaro/basil-package
+cd basil-package
 pip install .
 
 ## Compatibility
 
-- Python: >= 3.10 ??
-- Gammapy: = 1.3
+- Python: >= 3.10
+- Gammapy: >= 1.3
 
-Compatibility with Gammapy >= 2.0 have not been implemented yet.
 Compatibility with Gammapy < 1.3 have not been tested.
 
 ## Tutorial
@@ -81,6 +80,5 @@ code are retained accordingly.
 Please refer to the original
 [Gammapy repository](https://github.com/gammapy/gammapy)
 for further information.
-
 
 [![gammapy](https://img.shields.io/badge/powered%20by-gammapy-orange.svg?style=flat)](https://www.gammapy.org/)

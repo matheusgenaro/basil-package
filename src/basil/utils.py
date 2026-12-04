@@ -180,7 +180,7 @@ def significance_basil(n_on, n_off, alpha, like_sig, like_bkg, sig_max, sigma=Tr
     if sigma == False:
         return -logprob
     else:
-        return sigma
+        return sigma_value
 
 def pH0_from_logBF(logBF):
     log_pH0 = max(0, logBF) + math.log1p(math.exp(-abs(logBF))) # opposite sign
@@ -288,7 +288,7 @@ def plot_posterior(dataset, energy_bin, sig_max, credible_interval=0.6827):
     ax.hlines(y_inf, min(sig_array), max(sig_array), ls='dashed', color='black', lw=1)
     ax.hlines(y_sup, min(sig_array), max(sig_array), ls='dotted', color='black', lw=1)
     ax.set_xlabel('Signal '+r'$\mu_{\rm s}$', fontsize=15)
-    ax.set_ylabel('Posterior distribution', fontsize=15)
+    ax.set_ylabel('Scaled posterior distribution', fontsize=15)
     interp = interp1d(sig_array, pos_basil, kind='cubic', bounds_error=False, fill_value=0)
     res_min = minimize(find_peak, 3, args=(interp), bounds=[(0, None)])
     ax.vlines(res_min.x[0], 0, 1, color='black')
